@@ -1,0 +1,470 @@
+{
+  "selection": {
+    "criterion": "val_pr_auc (ties: val_f1)",
+    "selected_run": "baseline__logreg__all",
+    "candidates": [
+      "baseline__majority__all",
+      "baseline__rule__all",
+      "baseline__logreg__all"
+    ]
+  },
+  "scope": "DEVELOPMENT SUBSET ONLY (100 machines); not valid for final performance claims",
+  "target": "y = 1 if the machine has a failure with t < failure_time <= t + 24h (provisional)",
+  "split_row_counts": {
+    "train": 580300,
+    "val": 141600,
+    "test": 144700
+  },
+  "records": [
+    {
+      "run_name": "baseline__majority__all",
+      "run_id": "202b4b121c034e1daa331d868c933a8a",
+      "model": "majority",
+      "feature_set": "all",
+      "description": "always predict class 0 (training prevalence 0.0162)",
+      "threshold": 0.5,
+      "threshold_policy": "set by the rule itself (fixed or fitted on training data); not tuned on validation",
+      "train": {
+        "threshold": 0.5,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 0,
+        "accuracy": 0.9838049284852662,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "pr_auc": 0.016195071514733757,
+        "tn": 570902,
+        "fp": 0,
+        "fn": 9398,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            570902,
+            0
+          ],
+          [
+            9398,
+            0
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.5,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 0,
+        "accuracy": 0.9827542372881356,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "pr_auc": 0.017245762711864406,
+        "tn": 139158,
+        "fp": 0,
+        "fn": 2442,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            139158,
+            0
+          ],
+          [
+            2442,
+            0
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.5,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 0,
+        "accuracy": 0.9834139599170698,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "pr_auc": 0.0165860400829302,
+        "tn": 142300,
+        "fp": 0,
+        "fn": 2400,
+        "tp": 0,
+        "confusion_matrix": [
+          [
+            142300,
+            0
+          ],
+          [
+            2400,
+            0
+          ]
+        ]
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\baseline_majority_all",
+      "selected": false
+    },
+    {
+      "run_name": "baseline__rule__all",
+      "run_id": "454b19b0c76a46a7b58d913113ee78d9",
+      "model": "rule",
+      "feature_set": "all",
+      "description": "alert if errors_24h_total >= 1 (fixed)",
+      "threshold": 1.0,
+      "threshold_policy": "set by the rule itself (fixed or fitted on training data); not tuned on validation",
+      "train": {
+        "threshold": 1.0,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 13975,
+        "accuracy": 0.9907754609684646,
+        "precision": 0.6447227191413238,
+        "recall": 0.958714620131943,
+        "f1": 0.7709750566893424,
+        "fpr": 0.008696764068088744,
+        "pr_auc": 0.7535984976488082,
+        "tn": 565937,
+        "fp": 4965,
+        "fn": 388,
+        "tp": 9010,
+        "confusion_matrix": [
+          [
+            565937,
+            4965
+          ],
+          [
+            388,
+            9010
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 1.0,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 3633,
+        "accuracy": 0.9901906779661017,
+        "precision": 0.6449215524360034,
+        "recall": 0.9594594594594594,
+        "f1": 0.771358024691358,
+        "fpr": 0.00927003837364722,
+        "pr_auc": 0.7602128734543291,
+        "tn": 137868,
+        "fp": 1290,
+        "fn": 99,
+        "tp": 2343,
+        "confusion_matrix": [
+          [
+            137868,
+            1290
+          ],
+          [
+            99,
+            2343
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 1.0,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 3419,
+        "accuracy": 0.9916309606081548,
+        "precision": 0.6738812518280198,
+        "recall": 0.96,
+        "f1": 0.791888640659907,
+        "fpr": 0.007835558678847505,
+        "pr_auc": 0.7630843086211575,
+        "tn": 141185,
+        "fp": 1115,
+        "fn": 96,
+        "tp": 2304,
+        "confusion_matrix": [
+          [
+            141185,
+            1115
+          ],
+          [
+            96,
+            2304
+          ]
+        ]
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\baseline_rule_all",
+      "selected": false
+    },
+    {
+      "run_name": "baseline__logreg__all",
+      "run_id": "1594cff43d4441ffb660fe020f6c719a",
+      "model": "logreg",
+      "feature_set": "all",
+      "description": "standardised logistic regression, C=1.0, class_weight=balanced, 83 features",
+      "threshold": 0.9558751993767326,
+      "threshold_policy": "max F1 on validation",
+      "train": {
+        "threshold": 0.9558751993767326,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 10252,
+        "accuracy": 0.9969464070308461,
+        "precision": 0.8719274287943816,
+        "recall": 0.9511598212385614,
+        "f1": 0.9098218829516539,
+        "fpr": 0.0022998693295872147,
+        "pr_auc": 0.9196905361672583,
+        "tn": 569589,
+        "fp": 1313,
+        "fn": 459,
+        "tp": 8939,
+        "confusion_matrix": [
+          [
+            569589,
+            1313
+          ],
+          [
+            459,
+            8939
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.9558751993767326,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 2624,
+        "accuracy": 0.9967090395480226,
+        "precision": 0.8765243902439024,
+        "recall": 0.9418509418509419,
+        "f1": 0.9080142123963679,
+        "fpr": 0.002328288707799767,
+        "pr_auc": 0.905717591036777,
+        "tn": 138834,
+        "fp": 324,
+        "fn": 142,
+        "tp": 2300,
+        "confusion_matrix": [
+          [
+            138834,
+            324
+          ],
+          [
+            142,
+            2300
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.9558751993767326,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 2540,
+        "accuracy": 0.9969039391845197,
+        "precision": 0.8842519685039371,
+        "recall": 0.9358333333333333,
+        "f1": 0.9093117408906882,
+        "fpr": 0.0020660576247364722,
+        "pr_auc": 0.9241806781600336,
+        "tn": 142006,
+        "fp": 294,
+        "fn": 154,
+        "tp": 2246,
+        "confusion_matrix": [
+          [
+            142006,
+            294
+          ],
+          [
+            154,
+            2246
+          ]
+        ]
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\baseline_logreg_all",
+      "selected": true
+    },
+    {
+      "run_name": "baseline__rule__sensor_only",
+      "run_id": "8995f68a8a554a4283eb8d8c0de7aed2",
+      "model": "rule",
+      "feature_set": "sensor_only",
+      "description": "alert if rotate_mean_24h <= 384.4 (fitted on training data)",
+      "threshold": -384.3995344862192,
+      "threshold_policy": "set by the rule itself (fixed or fitted on training data); not tuned on validation",
+      "train": {
+        "threshold": -384.3995344862192,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 15493,
+        "accuracy": 0.969765638462864,
+        "precision": 0.23707480797779643,
+        "recall": 0.39082783570972546,
+        "f1": 0.295126752641517,
+        "fpr": 0.020704078808622146,
+        "pr_auc": 0.12827712930919818,
+        "tn": 559082,
+        "fp": 11820,
+        "fn": 5725,
+        "tp": 3673,
+        "confusion_matrix": [
+          [
+            559082,
+            11820
+          ],
+          [
+            5725,
+            3673
+          ]
+        ]
+      },
+      "val": {
+        "threshold": -384.3995344862192,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 4273,
+        "accuracy": 0.9679731638418079,
+        "precision": 0.25509010063187454,
+        "recall": 0.44635544635544633,
+        "f1": 0.3246463142218913,
+        "fpr": 0.02287328073125512,
+        "pr_auc": 0.1550442867145584,
+        "tn": 135975,
+        "fp": 3183,
+        "fn": 1352,
+        "tp": 1090,
+        "confusion_matrix": [
+          [
+            135975,
+            3183
+          ],
+          [
+            1352,
+            1090
+          ]
+        ]
+      },
+      "test": {
+        "threshold": -384.3995344862192,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 3599,
+        "accuracy": 0.9695300621976504,
+        "precision": 0.2208946929702695,
+        "recall": 0.33125,
+        "f1": 0.2650441740290048,
+        "fpr": 0.019704848910751933,
+        "pr_auc": 0.10418615521724103,
+        "tn": 139496,
+        "fp": 2804,
+        "fn": 1605,
+        "tp": 795,
+        "confusion_matrix": [
+          [
+            139496,
+            2804
+          ],
+          [
+            1605,
+            795
+          ]
+        ]
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\baseline_rule_sensor_only",
+      "selected": false
+    },
+    {
+      "run_name": "baseline__logreg__sensor_only",
+      "run_id": "2677d70dd9554d4c9d26a8011fe6e785",
+      "model": "logreg",
+      "feature_set": "sensor_only",
+      "description": "standardised logistic regression, C=1.0, class_weight=balanced, 68 features",
+      "threshold": 0.8576383057140392,
+      "threshold_policy": "max F1 on validation",
+      "train": {
+        "threshold": 0.8576383057140392,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 36968,
+        "accuracy": 0.9415578149233155,
+        "precision": 0.1684159272884657,
+        "recall": 0.662481379016812,
+        "f1": 0.2685588577837208,
+        "fpr": 0.05384812104354162,
+        "pr_auc": 0.20359997598173177,
+        "tn": 540160,
+        "fp": 30742,
+        "fn": 3172,
+        "tp": 6226,
+        "confusion_matrix": [
+          [
+            540160,
+            30742
+          ],
+          [
+            3172,
+            6226
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.8576383057140392,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 9269,
+        "accuracy": 0.9416031073446328,
+        "precision": 0.18567267234868917,
+        "recall": 0.7047502047502048,
+        "f1": 0.2939117069421911,
+        "fpr": 0.054240503600224206,
+        "pr_auc": 0.19942222385019195,
+        "tn": 131610,
+        "fp": 7548,
+        "fn": 721,
+        "tp": 1721,
+        "confusion_matrix": [
+          [
+            131610,
+            7548
+          ],
+          [
+            721,
+            1721
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.8576383057140392,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 9235,
+        "accuracy": 0.9419281271596406,
+        "precision": 0.17498646453708716,
+        "recall": 0.6733333333333333,
+        "f1": 0.27778255264288787,
+        "fpr": 0.05354181307097681,
+        "pr_auc": 0.2051188008875634,
+        "tn": 134681,
+        "fp": 7619,
+        "fn": 784,
+        "tp": 1616,
+        "confusion_matrix": [
+          [
+            134681,
+            7619
+          ],
+          [
+            784,
+            1616
+          ]
+        ]
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\baseline_logreg_sensor_only",
+      "selected": false
+    }
+  ],
+  "test_access_order": [
+    "train",
+    "val",
+    "test"
+  ]
+}

@@ -1,0 +1,28 @@
+# Data: downloaded or generated, never committed (see data/README.md and scripts/download_dataset.py)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Models and experiment artifacts
+models/*
+!models/.gitkeep
+mlruns/
+wandb/
+*.pt
+*.pth
+*.h5
+*.pkl
+*.joblib
+*.part
+
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.streamlit/secrets.toml

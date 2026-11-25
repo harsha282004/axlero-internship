@@ -1,0 +1,355 @@
+{
+  "telemetry.csv.gz": {
+    "rows": 8761000,
+    "sha256": "f3b268875ec359efdb90f85d72c09ecdc00bfe01b715a621ebbd58cc76f0894a"
+  },
+  "failures.csv.gz": {
+    "rows": 6726,
+    "sha256": "c8dc17890a7b49522cdfb5d2d2ff5210a43af6579ab9eb93cc69effa78bde658"
+  },
+  "maint.csv.gz": {
+    "rows": 32592,
+    "sha256": "fed91dfcbe95e3396a6a5fa144dbacb0ca463eefb5176ab4b695e0703dbd1442"
+  },
+  "errors.csv.gz": {
+    "rows": 11967,
+    "sha256": "95f46c65080e66ecb5cfe586ff835aaad53f5c056efd4b5f63341d9292ed7d0b"
+  },
+  "machines.csv.gz": {
+    "rows": 1000,
+    "sha256": "6e11afee4cf18242acf2eb3a43c50b0770b9041758e020b853b15a87cf4b2f42"
+  },
+  "telemetry_range": [
+    "2015-01-01 06:00:00",
+    "2016-01-01 06:00:00"
+  ],
+  "sensor_describe": {
+    "volt": {
+      "count": 8761000.0,
+      "mean": 170.76003153914803,
+      "std": 15.501526728387713,
+      "min": 87.7808478966142,
+      "25%": 160.296410684441,
+      "50%": 170.58254075204349,
+      "75%": 181.0046410850805,
+      "max": 272.681768924129
+    },
+    "rotate": {
+      "count": 8761000.0,
+      "mean": 446.6013637342122,
+      "std": 52.61506763136076,
+      "min": 102.17298474357,
+      "25%": 412.34342740351974,
+      "50%": 447.5923799057545,
+      "75%": 482.1118707624305,
+      "max": 700.199821201254
+    },
+    "pressure": {
+      "count": 8761000.0,
+      "mean": 100.83714717366763,
+      "std": 10.996713968477762,
+      "min": 48.6222988089569,
+      "25%": 93.519990753669,
+      "50%": 100.418710829579,
+      "75%": 107.52933246652975,
+      "max": 195.271111141582
+    },
+    "vibration": {
+      "count": 8761000.0,
+      "mean": 40.34960671614732,
+      "std": 5.33705218454959,
+      "min": 14.3571880559077,
+      "25%": 36.76379993301112,
+      "50%": 40.2115100888133,
+      "75%": 43.744649081766575,
+      "max": 79.107487038337
+    }
+  },
+  "failures_by_component": {
+    "comp1": 1886,
+    "comp2": 2587,
+    "comp3": 1012,
+    "comp4": 1241
+  },
+  "failures_per_machine": {
+    "count": 1000.0,
+    "mean": 6.726,
+    "std": 3.1270917323773384,
+    "min": 1.0,
+    "25%": 4.0,
+    "50%": 6.0,
+    "75%": 9.0,
+    "max": 17.0
+  },
+  "machines_with_no_failure": 0,
+  "failures_by_month": {
+    "2015-01": 777,
+    "2015-02": 514,
+    "2015-03": 563,
+    "2015-04": 538,
+    "2015-05": 541,
+    "2015-06": 552,
+    "2015-07": 560,
+    "2015-08": 527,
+    "2015-09": 557,
+    "2015-10": 507,
+    "2015-11": 545,
+    "2015-12": 545
+  },
+  "failures_same_machine_same_time": 358,
+  "maint_range": [
+    "2014-06-01 06:00:00",
+    "2016-01-01 06:00:00"
+  ],
+  "errors_range": [
+    "2015-01-01 06:00:00",
+    "2016-01-01 06:00:00"
+  ],
+  "machines_model_counts": {
+    "model1": 85,
+    "model2": 186,
+    "model3": 415,
+    "model4": 314
+  },
+  "target_preview_24h": {
+    "rows": 8761000,
+    "positive_rows": 152274,
+    "positive_rate": 0.017380892592169843,
+    "positive_rows_by_month": {
+      "2015-01": 17178,
+      "2015-02": 11646,
+      "2015-03": 12630,
+      "2015-04": 12468,
+      "2015-05": 12084,
+      "2015-06": 12372,
+      "2015-07": 12594,
+      "2015-08": 12372,
+      "2015-09": 12804,
+      "2015-10": 11424,
+      "2015-11": 12870,
+      "2015-12": 11832
+    }
+  },
+  "checks": {
+    "telemetry.csv.gz sha256": true,
+    "telemetry.csv.gz columns": true,
+    "telemetry.csv.gz row count": true,
+    "telemetry.csv.gz no missing values": true,
+    "failures.csv.gz sha256": true,
+    "failures.csv.gz columns": true,
+    "failures.csv.gz row count": true,
+    "failures.csv.gz no missing values": true,
+    "maint.csv.gz sha256": true,
+    "maint.csv.gz columns": true,
+    "maint.csv.gz row count": true,
+    "maint.csv.gz no missing values": true,
+    "errors.csv.gz sha256": true,
+    "errors.csv.gz columns": true,
+    "errors.csv.gz row count": true,
+    "errors.csv.gz no missing values": true,
+    "machines.csv.gz sha256": true,
+    "machines.csv.gz columns": true,
+    "machines.csv.gz row count": true,
+    "machines.csv.gz no missing values": true,
+    "telemetry: no duplicate (machineID, datetime)": true,
+    "telemetry: strictly hourly, no gaps per machine": true,
+    "telemetry: 1000 machines x 8761 hourly rows": true,
+    "telemetry: sensor values finite": true,
+    "failures: no exact duplicate rows": true,
+    "failures: components are comp1-comp4": true,
+    "failures: all machineIDs exist in machines": true,
+    "failures: every failure timestamp lies on the telemetry grid": true,
+    "failures: all within telemetry period": true,
+    "maint/errors: machineIDs exist in machines": true,
+    "machines: unique machineID": true
+  },
+  "planning_2026-11-03": {
+    "note": "Added by the data-preparation planning step; analysis only, no model trained. Regenerating this file with scripts/download_dataset.py --validate-only overwrites these keys.",
+    "provisional_target": "machine-level: any failure in (t, t+24h]",
+    "excluded_rows": {
+      "warmup_first_23_rows_per_machine": 23000,
+      "gap_days_2015-09-01_and_2015-10-31": 48000,
+      "unlabelable_final_24h_after_2015-12-31T06:00": 24000
+    },
+    "split_rows_and_positives_full_data": {
+      "train": {
+        "t_range": [
+          "2015-01-02T05:00",
+          "2015-08-31T23:00"
+        ],
+        "rows": 5803000,
+        "positive_rows": 99475
+      },
+      "val": {
+        "t_range": [
+          "2015-09-02T00:00",
+          "2015-10-30T23:00"
+        ],
+        "rows": 1416000,
+        "positive_rows": 23508
+      },
+      "test": {
+        "t_range": [
+          "2015-11-01T00:00",
+          "2015-12-31T06:00"
+        ],
+        "rows": 1447000,
+        "positive_rows": 24702
+      }
+    },
+    "component_level_positive_rows_full_data": {
+      "train": {
+        "comp1": 29922,
+        "comp2": 39825,
+        "comp3": 16040,
+        "comp4": 19448
+      },
+      "val": {
+        "comp1": 6804,
+        "comp2": 10092,
+        "comp3": 3540,
+        "comp4": 4344
+      },
+      "test": {
+        "comp1": 7110,
+        "comp2": 9906,
+        "comp3": 4068,
+        "comp4": 4842
+      }
+    },
+    "anomaly_failures_2015-01-02T03:00": {
+      "events": 186,
+      "machines": 172,
+      "with_same_timestamp_maintenance": 0,
+      "note": "all other 6,540 failures are at 06:00 and have same-timestamp same-component maintenance"
+    },
+    "rows_with_failure_exactly_at_t": {
+      "rows": 6368,
+      "labelled_positive": 2
+    },
+    "dev_subset": {
+      "method": "numpy.random.default_rng(42).choice(sorted machineIDs, 100, replace=False), then sorted",
+      "n_machines": 100,
+      "machine_ids": [
+        42,
+        60,
+        65,
+        74,
+        78,
+        81,
+        86,
+        96,
+        118,
+        127,
+        140,
+        148,
+        156,
+        158,
+        169,
+        184,
+        185,
+        186,
+        212,
+        222,
+        239,
+        260,
+        288,
+        309,
+        315,
+        323,
+        335,
+        342,
+        347,
+        354,
+        359,
+        374,
+        386,
+        392,
+        397,
+        413,
+        415,
+        420,
+        423,
+        430,
+        432,
+        446,
+        451,
+        456,
+        461,
+        465,
+        471,
+        476,
+        480,
+        507,
+        518,
+        524,
+        553,
+        592,
+        594,
+        597,
+        621,
+        634,
+        637,
+        644,
+        656,
+        657,
+        661,
+        670,
+        672,
+        682,
+        691,
+        696,
+        699,
+        713,
+        715,
+        717,
+        721,
+        723,
+        740,
+        760,
+        764,
+        772,
+        773,
+        777,
+        778,
+        799,
+        805,
+        820,
+        824,
+        831,
+        836,
+        847,
+        857,
+        876,
+        887,
+        890,
+        894,
+        919,
+        923,
+        933,
+        951,
+        964,
+        965,
+        980
+      ],
+      "machine_ids_sha256": "0e9f2c7c83b2f90e75840b1e944a50588b87fc86989f8ac08173c93c39a3f167",
+      "models": {
+        "model1": 10,
+        "model2": 16,
+        "model3": 50,
+        "model4": 24
+      },
+      "failure_events": 650,
+      "positive_rows": {
+        "train": 9398,
+        "val": 2442,
+        "test": 2400
+      },
+      "machines_with_positives": {
+        "train": 98,
+        "val": 70,
+        "test": 74
+      }
+    }
+  }
+}

@@ -1,0 +1,1927 @@
+{
+  "selection": {
+    "criterion": "val_pr_auc (ties: val_f1)",
+    "selected_run": "advanced__xgboost__all",
+    "selected_origin": "advanced",
+    "selected_by_group": {
+      "all": "advanced__xgboost__all",
+      "sensor_only": "advanced__lightgbm__sensor_only"
+    }
+  },
+  "scope": "DEVELOPMENT SUBSET ONLY (100 machines); not valid for final performance claims",
+  "target": "y = 1 if the machine has a failure with t < failure_time <= t + 24h (provisional)",
+  "split_row_counts": {
+    "train": 580300,
+    "val": 141600,
+    "test": 144700
+  },
+  "n_failure_events_in_log": 618,
+  "error_log_audit": {
+    "horizon_hours": 24,
+    "n_error_records": 895,
+    "n_failure_events": 618,
+    "errors_exactly_horizon_before_a_failure": 597,
+    "share_of_errors": 0.6670391061452514,
+    "events_with_error_exactly_horizon_before": 597,
+    "share_of_events": 0.9660194174757282
+  },
+  "records": [
+    {
+      "run_name": "baseline__logreg__all",
+      "run_id": null,
+      "model": "logreg",
+      "feature_set": "all",
+      "origin": "baseline_reference",
+      "description": "standardised logistic regression, C=1.0, class_weight=balanced, 83 features",
+      "threshold": 0.9558751993767326,
+      "threshold_policy": "max F1 on validation",
+      "train_seconds": null,
+      "hyperparameters": {
+        "model": "logreg",
+        "C": 1.0,
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_features": 83,
+        "n_iter": 44,
+        "converged": true
+      },
+      "train": {
+        "threshold": 0.9558751993767326,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 10252,
+        "accuracy": 0.9969464070308461,
+        "precision": 0.8719274287943816,
+        "recall": 0.9511598212385614,
+        "f1": 0.9098218829516539,
+        "fpr": 0.0022998693295872147,
+        "pr_auc": 0.9196905361672583,
+        "tn": 569589,
+        "fp": 1313,
+        "fn": 459,
+        "tp": 8939,
+        "confusion_matrix": [
+          [
+            569589,
+            1313
+          ],
+          [
+            459,
+            8939
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.9558751993767326,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 2624,
+        "accuracy": 0.9967090395480226,
+        "precision": 0.8765243902439024,
+        "recall": 0.9418509418509419,
+        "f1": 0.9080142123963679,
+        "fpr": 0.002328288707799767,
+        "pr_auc": 0.905717591036777,
+        "tn": 138834,
+        "fp": 324,
+        "fn": 142,
+        "tp": 2300,
+        "confusion_matrix": [
+          [
+            138834,
+            324
+          ],
+          [
+            142,
+            2300
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.9558751993767326,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 2540,
+        "accuracy": 0.9969039391845197,
+        "precision": 0.8842519685039371,
+        "recall": 0.9358333333333333,
+        "f1": 0.9093117408906882,
+        "fpr": 0.0020660576247364722,
+        "pr_auc": 0.9241806781600336,
+        "tn": 142006,
+        "fp": 294,
+        "fn": 154,
+        "tp": 2246,
+        "confusion_matrix": [
+          [
+            142006,
+            294
+          ],
+          [
+            154,
+            2246
+          ]
+        ]
+      },
+      "events": {
+        "val": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 23.02,
+          "lead_time_min_h": 21.0,
+          "alert_rows": 2624,
+          "alert_episodes": 124,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 21,
+          "episode_precision": 0.8306451612903226,
+          "false_alert_episodes_per_machine_week": 0.024915254237288135,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.9558751993767326
+        },
+        "test": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 22.97,
+          "lead_time_min_h": 21.0,
+          "alert_rows": 2540,
+          "alert_episodes": 116,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 16,
+          "episode_precision": 0.8620689655172413,
+          "false_alert_episodes_per_machine_week": 0.018576364892881822,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.9558751993767326
+        }
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\baseline_logreg_all",
+      "selected": false,
+      "selected_in_group": false
+    },
+    {
+      "run_name": "baseline__logreg__sensor_only",
+      "run_id": null,
+      "model": "logreg",
+      "feature_set": "sensor_only",
+      "origin": "baseline_reference",
+      "description": "standardised logistic regression, C=1.0, class_weight=balanced, 68 features",
+      "threshold": 0.8576383057140392,
+      "threshold_policy": "max F1 on validation",
+      "train_seconds": null,
+      "hyperparameters": {
+        "model": "logreg",
+        "C": 1.0,
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_features": 68,
+        "n_iter": 55,
+        "converged": true
+      },
+      "train": {
+        "threshold": 0.8576383057140392,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 36968,
+        "accuracy": 0.9415578149233155,
+        "precision": 0.1684159272884657,
+        "recall": 0.662481379016812,
+        "f1": 0.2685588577837208,
+        "fpr": 0.05384812104354162,
+        "pr_auc": 0.20359997598173177,
+        "tn": 540160,
+        "fp": 30742,
+        "fn": 3172,
+        "tp": 6226,
+        "confusion_matrix": [
+          [
+            540160,
+            30742
+          ],
+          [
+            3172,
+            6226
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.8576383057140392,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 9269,
+        "accuracy": 0.9416031073446328,
+        "precision": 0.18567267234868917,
+        "recall": 0.7047502047502048,
+        "f1": 0.2939117069421911,
+        "fpr": 0.054240503600224206,
+        "pr_auc": 0.19942222385019195,
+        "tn": 131610,
+        "fp": 7548,
+        "fn": 721,
+        "tp": 1721,
+        "confusion_matrix": [
+          [
+            131610,
+            7548
+          ],
+          [
+            721,
+            1721
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.8576383057140392,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 9235,
+        "accuracy": 0.9419281271596406,
+        "precision": 0.17498646453708716,
+        "recall": 0.6733333333333333,
+        "f1": 0.27778255264288787,
+        "fpr": 0.05354181307097681,
+        "pr_auc": 0.2051188008875634,
+        "tn": 134681,
+        "fp": 7619,
+        "fn": 784,
+        "tp": 1616,
+        "confusion_matrix": [
+          [
+            134681,
+            7619
+          ],
+          [
+            784,
+            1616
+          ]
+        ]
+      },
+      "events": {
+        "val": {
+          "events_eligible": 100,
+          "events_detected": 96,
+          "events_missed": 4,
+          "events_partial_excluded": 3,
+          "event_recall": 0.96,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 21.833333333333332,
+          "lead_time_min_h": 1.0,
+          "alert_rows": 9269,
+          "alert_episodes": 370,
+          "true_alert_episodes": 99,
+          "false_alert_episodes": 271,
+          "episode_precision": 0.26756756756756755,
+          "false_alert_episodes_per_machine_week": 0.32152542372881354,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.8576383057140392
+        },
+        "test": {
+          "events_eligible": 100,
+          "events_detected": 94,
+          "events_missed": 6,
+          "events_partial_excluded": 0,
+          "event_recall": 0.94,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 22.52127659574468,
+          "lead_time_min_h": 3.0,
+          "alert_rows": 9235,
+          "alert_episodes": 372,
+          "true_alert_episodes": 94,
+          "false_alert_episodes": 278,
+          "episode_precision": 0.25268817204301075,
+          "false_alert_episodes_per_machine_week": 0.3227643400138217,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.8576383057140392
+        }
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\baseline_logreg_sensor_only",
+      "selected": false,
+      "selected_in_group": false
+    },
+    {
+      "run_name": "advanced__xgboost__all",
+      "run_id": "5b265221f76a4695b60afc1960417ba4",
+      "model": "xgboost",
+      "feature_set": "all",
+      "origin": "advanced",
+      "description": "XGBoost, 83 features, 300 trees, scale_pos_weight=60.75",
+      "threshold": 0.929858922958374,
+      "threshold_policy": "max F1 on validation",
+      "train_seconds": 48.32276120000006,
+      "hyperparameters": {
+        "model": "xgboost",
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_weight": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "eval_metric": "aucpr",
+        "n_jobs": 4,
+        "random_state": 42,
+        "scale_pos_weight": 60.74718025111726,
+        "n_features": 83,
+        "top_features_by_gain": {
+          "errors_24h_total": 0.403971,
+          "errors_24h_error5": 0.134426,
+          "errors_24h_error2": 0.123094,
+          "errors_24h_error1": 0.077329,
+          "errors_24h_error4": 0.04905,
+          "errors_24h_error3": 0.039619,
+          "pressure_mean_24h": 0.024242,
+          "rotate_mean_24h": 0.018738,
+          "rotate_mean_12h": 0.011025,
+          "volt_mean_24h": 0.010615
+        }
+      },
+      "train": {
+        "threshold": 0.929858922958374,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 9654,
+        "accuracy": 0.9993761847320352,
+        "precision": 0.9679925419515227,
+        "recall": 0.994360502234518,
+        "f1": 0.9809993701448666,
+        "fpr": 0.0005412487607330155,
+        "pr_auc": 0.9980428348271199,
+        "tn": 570593,
+        "fp": 309,
+        "fn": 53,
+        "tp": 9345,
+        "confusion_matrix": [
+          [
+            570593,
+            309
+          ],
+          [
+            53,
+            9345
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.929858922958374,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 2440,
+        "accuracy": 0.9988700564971752,
+        "precision": 0.9676229508196721,
+        "recall": 0.9668304668304668,
+        "f1": 0.9672265464973372,
+        "fpr": 0.0005677000244326593,
+        "pr_auc": 0.9951671758180695,
+        "tn": 139079,
+        "fp": 79,
+        "fn": 81,
+        "tp": 2361,
+        "confusion_matrix": [
+          [
+            139079,
+            79
+          ],
+          [
+            81,
+            2361
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.929858922958374,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 2431,
+        "accuracy": 0.9988735314443676,
+        "precision": 0.9600987248046071,
+        "recall": 0.9725,
+        "f1": 0.9662595735872491,
+        "fpr": 0.0006816584680252987,
+        "pr_auc": 0.9949292261427323,
+        "tn": 142203,
+        "fp": 97,
+        "fn": 66,
+        "tp": 2334,
+        "confusion_matrix": [
+          [
+            142203,
+            97
+          ],
+          [
+            66,
+            2334
+          ]
+        ]
+      },
+      "events": {
+        "val": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 23.2,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 2440,
+          "alert_episodes": 105,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 2,
+          "episode_precision": 0.9809523809523809,
+          "false_alert_episodes_per_machine_week": 0.0023728813559322033,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.929858922958374
+        },
+        "test": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 23.34,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 2431,
+          "alert_episodes": 104,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 4,
+          "episode_precision": 0.9615384615384616,
+          "false_alert_episodes_per_machine_week": 0.0046440912232204555,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.929858922958374
+        }
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\advanced_xgboost_all",
+      "selected": true,
+      "selected_in_group": true
+    },
+    {
+      "run_name": "advanced__lightgbm__all",
+      "run_id": "10fa3e033b5a475fbd18cbef52b1f2a0",
+      "model": "lightgbm",
+      "feature_set": "all",
+      "origin": "advanced",
+      "description": "LightGBM, 83 features, 300 trees, scale_pos_weight=60.75",
+      "threshold": 0.9837085896942953,
+      "threshold_policy": "max F1 on validation",
+      "train_seconds": 46.700476299999536,
+      "hyperparameters": {
+        "model": "lightgbm",
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "n_jobs": 4,
+        "deterministic": true,
+        "force_row_wise": true,
+        "verbose": -1,
+        "random_state": 42,
+        "scale_pos_weight": 60.74718025111726,
+        "n_features": 83,
+        "top_features_by_gain": {
+          "errors_24h_error2": 0.231996,
+          "errors_24h_error1": 0.231489,
+          "errors_24h_error5": 0.200197,
+          "errors_24h_error4": 0.170269,
+          "errors_24h_total": 0.03237,
+          "rotate_mean_24h": 0.016826,
+          "volt_mean_24h": 0.016418,
+          "hours_since_maint_comp3": 0.014985,
+          "hours_since_maint_comp1": 0.013963,
+          "hours_since_maint_comp2": 0.013853
+        }
+      },
+      "train": {
+        "threshold": 0.9837085896942953,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 9229,
+        "accuracy": 0.9993882474582113,
+        "precision": 0.989923068588146,
+        "recall": 0.9721217280272398,
+        "f1": 0.9809416438503249,
+        "fpr": 0.000162900112453626,
+        "pr_auc": 0.9994007884110594,
+        "tn": 570809,
+        "fp": 93,
+        "fn": 262,
+        "tp": 9136,
+        "confusion_matrix": [
+          [
+            570809,
+            93
+          ],
+          [
+            262,
+            9136
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.9837085896942953,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 2373,
+        "accuracy": 0.9987782485875706,
+        "precision": 0.978086809945217,
+        "recall": 0.9504504504504504,
+        "f1": 0.9640706126687435,
+        "fpr": 0.0003736759654493453,
+        "pr_auc": 0.9948236799331364,
+        "tn": 139106,
+        "fp": 52,
+        "fn": 121,
+        "tp": 2321,
+        "confusion_matrix": [
+          [
+            139106,
+            52
+          ],
+          [
+            121,
+            2321
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.9837085896942953,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 2319,
+        "accuracy": 0.9986938493434693,
+        "precision": 0.9767141009055628,
+        "recall": 0.94375,
+        "f1": 0.9599491417673236,
+        "fpr": 0.00037947997189037244,
+        "pr_auc": 0.9945901229264564,
+        "tn": 142246,
+        "fp": 54,
+        "fn": 135,
+        "tp": 2265,
+        "confusion_matrix": [
+          [
+            142246,
+            54
+          ],
+          [
+            135,
+            2265
+          ]
+        ]
+      },
+      "events": {
+        "val": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 23.0,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 2373,
+          "alert_episodes": 103,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 0,
+          "episode_precision": 1.0,
+          "false_alert_episodes_per_machine_week": 0.0,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.9837085896942953
+        },
+        "test": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 22.92,
+          "lead_time_min_h": 15.0,
+          "alert_rows": 2319,
+          "alert_episodes": 101,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 1,
+          "episode_precision": 0.9900990099009901,
+          "false_alert_episodes_per_machine_week": 0.0011610228058051139,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.9837085896942953
+        }
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\advanced_lightgbm_all",
+      "selected": false,
+      "selected_in_group": false
+    },
+    {
+      "run_name": "advanced__xgboost__sensor_only",
+      "run_id": "da098e82b5c748b48bcd88c9835888c9",
+      "model": "xgboost",
+      "feature_set": "sensor_only",
+      "origin": "advanced",
+      "description": "XGBoost, 68 features, 300 trees, scale_pos_weight=60.75",
+      "threshold": 0.618514895439148,
+      "threshold_policy": "max F1 on validation",
+      "train_seconds": 48.637239699999554,
+      "hyperparameters": {
+        "model": "xgboost",
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_weight": 10,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "tree_method": "hist",
+        "eval_metric": "aucpr",
+        "n_jobs": 4,
+        "random_state": 42,
+        "scale_pos_weight": 60.74718025111726,
+        "n_features": 68,
+        "top_features_by_gain": {
+          "pressure_mean_24h": 0.170956,
+          "vibration_mean_24h": 0.147318,
+          "rotate_mean_24h": 0.143389,
+          "volt_mean_24h": 0.131921,
+          "rotate_mean_12h": 0.073402,
+          "volt_mean_12h": 0.044602,
+          "pressure_mean_12h": 0.027917,
+          "vibration_mean_12h": 0.024305,
+          "pressure_min_24h": 0.020249,
+          "pressure_mean_3h": 0.013497
+        }
+      },
+      "train": {
+        "threshold": 0.618514895439148,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 29541,
+        "accuracy": 0.9652817508185422,
+        "precision": 0.31806641616736064,
+        "recall": 0.9997871887635668,
+        "f1": 0.48260099129407535,
+        "fpr": 0.03528626629439028,
+        "pr_auc": 0.9276730702473901,
+        "tn": 550757,
+        "fp": 20145,
+        "fn": 2,
+        "tp": 9396,
+        "confusion_matrix": [
+          [
+            550757,
+            20145
+          ],
+          [
+            2,
+            9396
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.618514895439148,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 8357,
+        "accuracy": 0.9468573446327684,
+        "precision": 0.19588369031949265,
+        "recall": 0.6703521703521703,
+        "f1": 0.30317622002037226,
+        "fpr": 0.04829043245806924,
+        "pr_auc": 0.21483818888932565,
+        "tn": 132438,
+        "fp": 6720,
+        "fn": 805,
+        "tp": 1637,
+        "confusion_matrix": [
+          [
+            132438,
+            6720
+          ],
+          [
+            805,
+            1637
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.618514895439148,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 8249,
+        "accuracy": 0.947194194885971,
+        "precision": 0.18232513031882652,
+        "recall": 0.6266666666666667,
+        "f1": 0.28246783735562025,
+        "fpr": 0.047399859451862265,
+        "pr_auc": 0.21279139013183915,
+        "tn": 135555,
+        "fp": 6745,
+        "fn": 896,
+        "tp": 1504,
+        "confusion_matrix": [
+          [
+            135555,
+            6745
+          ],
+          [
+            896,
+            1504
+          ]
+        ]
+      },
+      "events": {
+        "val": {
+          "events_eligible": 100,
+          "events_detected": 96,
+          "events_missed": 4,
+          "events_partial_excluded": 3,
+          "event_recall": 0.96,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 22.083333333333332,
+          "lead_time_min_h": 3.0,
+          "alert_rows": 8357,
+          "alert_episodes": 384,
+          "true_alert_episodes": 99,
+          "false_alert_episodes": 285,
+          "episode_precision": 0.2578125,
+          "false_alert_episodes_per_machine_week": 0.338135593220339,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.618514895439148
+        },
+        "test": {
+          "events_eligible": 100,
+          "events_detected": 91,
+          "events_missed": 9,
+          "events_partial_excluded": 0,
+          "event_recall": 0.91,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 21.46153846153846,
+          "lead_time_min_h": 2.0,
+          "alert_rows": 8249,
+          "alert_episodes": 381,
+          "true_alert_episodes": 91,
+          "false_alert_episodes": 290,
+          "episode_precision": 0.2388451443569554,
+          "false_alert_episodes_per_machine_week": 0.336696613683483,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.618514895439148
+        }
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\advanced_xgboost_sensor_only",
+      "selected": false,
+      "selected_in_group": false
+    },
+    {
+      "run_name": "advanced__lightgbm__sensor_only",
+      "run_id": "3459ff54594d4f0e97c5c0f481d0875b",
+      "model": "lightgbm",
+      "feature_set": "sensor_only",
+      "origin": "advanced",
+      "description": "LightGBM, 68 features, 300 trees, scale_pos_weight=60.75",
+      "threshold": 0.7903408037740102,
+      "threshold_policy": "max F1 on validation",
+      "train_seconds": 39.83058460000029,
+      "hyperparameters": {
+        "model": "lightgbm",
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "n_jobs": 4,
+        "deterministic": true,
+        "force_row_wise": true,
+        "verbose": -1,
+        "random_state": 42,
+        "scale_pos_weight": 60.74718025111726,
+        "n_features": 68,
+        "top_features_by_gain": {
+          "volt_mean_24h": 0.22019,
+          "rotate_max_24h": 0.203313,
+          "pressure_mean_24h": 0.161155,
+          "vibration_mean_12h": 0.154657,
+          "rotate_min_24h": 0.066005,
+          "pressure_mean_12h": 0.019154,
+          "rotate_min_12h": 0.0134,
+          "vibration_mean_24h": 0.013346,
+          "pressure_min_24h": 0.01243,
+          "rotate_mean_24h": 0.01175
+        }
+      },
+      "train": {
+        "threshold": 0.7903408037740102,
+        "n": 580300,
+        "n_positive": 9398,
+        "n_predicted_positive": 19384,
+        "accuracy": 0.98270205066345,
+        "precision": 0.4834915394139496,
+        "recall": 0.9972334539263673,
+        "f1": 0.6512403585574317,
+        "fpr": 0.01753716049339466,
+        "pr_auc": 0.9392429045715305,
+        "tn": 560890,
+        "fp": 10012,
+        "fn": 26,
+        "tp": 9372,
+        "confusion_matrix": [
+          [
+            560890,
+            10012
+          ],
+          [
+            26,
+            9372
+          ]
+        ]
+      },
+      "val": {
+        "threshold": 0.7903408037740102,
+        "n": 141600,
+        "n_positive": 2442,
+        "n_predicted_positive": 5276,
+        "accuracy": 0.9619915254237288,
+        "precision": 0.221379833206975,
+        "recall": 0.4782964782964783,
+        "f1": 0.3026690852552475,
+        "fpr": 0.02952040127049828,
+        "pr_auc": 0.2286507301180987,
+        "tn": 135050,
+        "fp": 4108,
+        "fn": 1274,
+        "tp": 1168,
+        "confusion_matrix": [
+          [
+            135050,
+            4108
+          ],
+          [
+            1274,
+            1168
+          ]
+        ]
+      },
+      "test": {
+        "threshold": 0.7903408037740102,
+        "n": 144700,
+        "n_positive": 2400,
+        "n_predicted_positive": 5008,
+        "accuracy": 0.9624049758120249,
+        "precision": 0.1964856230031949,
+        "recall": 0.41,
+        "f1": 0.265658747300216,
+        "fpr": 0.028278285312719607,
+        "pr_auc": 0.20677616581606376,
+        "tn": 138276,
+        "fp": 4024,
+        "fn": 1416,
+        "tp": 984,
+        "confusion_matrix": [
+          [
+            138276,
+            4024
+          ],
+          [
+            1416,
+            984
+          ]
+        ]
+      },
+      "events": {
+        "val": {
+          "events_eligible": 100,
+          "events_detected": 86,
+          "events_missed": 14,
+          "events_partial_excluded": 3,
+          "event_recall": 0.86,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 20.348837209302324,
+          "lead_time_min_h": 4.0,
+          "alert_rows": 5276,
+          "alert_episodes": 335,
+          "true_alert_episodes": 89,
+          "false_alert_episodes": 246,
+          "episode_precision": 0.2656716417910448,
+          "false_alert_episodes_per_machine_week": 0.291864406779661,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.7903408037740102
+        },
+        "test": {
+          "events_eligible": 100,
+          "events_detected": 82,
+          "events_missed": 18,
+          "events_partial_excluded": 0,
+          "event_recall": 0.82,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 19.475609756097562,
+          "lead_time_min_h": 4.0,
+          "alert_rows": 5008,
+          "alert_episodes": 333,
+          "true_alert_episodes": 82,
+          "false_alert_episodes": 251,
+          "episode_precision": 0.24624624624624625,
+          "false_alert_episodes_per_machine_week": 0.2914167242570836,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.7903408037740102
+        }
+      },
+      "model_dir": "C:\\Users\\harsh\\Desktop\\Axlero\\axlero-internship\\project-2- Manufacturing Predictive Maintenance\\models\\advanced_lightgbm_sensor_only",
+      "selected": false,
+      "selected_in_group": true
+    }
+  ],
+  "operating_points": {
+    "advanced__xgboost__all": [
+      {
+        "validation_fpr_limit": 0.001,
+        "threshold": 0.8035313487052917,
+        "val": {
+          "threshold": 0.8035313487052917,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 2522,
+          "accuracy": 0.9986440677966102,
+          "precision": 0.9460745440126883,
+          "recall": 0.9770679770679771,
+          "f1": 0.9613215149073328,
+          "fpr": 0.0009773063711752108,
+          "pr_auc": 0.9951671758180695,
+          "tn": 139022,
+          "fp": 136,
+          "fn": 56,
+          "tp": 2386,
+          "confusion_matrix": [
+            [
+              139022,
+              136
+            ],
+            [
+              56,
+              2386
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.8035313487052917,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 2501,
+          "accuracy": 0.9987353144436766,
+          "precision": 0.9432227109156337,
+          "recall": 0.9829166666666667,
+          "f1": 0.9626606814935726,
+          "fpr": 0.0009978917779339424,
+          "pr_auc": 0.9949292261427323,
+          "tn": 142158,
+          "fp": 142,
+          "fn": 41,
+          "tp": 2359,
+          "confusion_matrix": [
+            [
+              142158,
+              142
+            ],
+            [
+              41,
+              2359
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 23.45,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 2522,
+          "alert_episodes": 111,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 8,
+          "episode_precision": 0.9279279279279279,
+          "false_alert_episodes_per_machine_week": 0.009491525423728813,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.8035313487052917
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 23.59,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 2501,
+          "alert_episodes": 107,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 7,
+          "episode_precision": 0.9345794392523364,
+          "false_alert_episodes_per_machine_week": 0.008127159640635798,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.8035313487052917
+        }
+      },
+      {
+        "validation_fpr_limit": 0.005,
+        "threshold": 0.1501592993736267,
+        "val": {
+          "threshold": 0.1501592993736267,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 2967,
+          "accuracy": 0.9962217514124294,
+          "precision": 0.8213683855746545,
+          "recall": 0.997952497952498,
+          "f1": 0.9010907746348678,
+          "fpr": 0.003808620417079866,
+          "pr_auc": 0.9951671758180695,
+          "tn": 138628,
+          "fp": 530,
+          "fn": 5,
+          "tp": 2437,
+          "confusion_matrix": [
+            [
+              138628,
+              530
+            ],
+            [
+              5,
+              2437
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.1501592993736267,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 3003,
+          "accuracy": 0.9957498272287492,
+          "precision": 0.7972027972027972,
+          "recall": 0.9975,
+          "f1": 0.8861743475846752,
+          "fpr": 0.004279690794096978,
+          "pr_auc": 0.9949292261427323,
+          "tn": 141691,
+          "fp": 609,
+          "fn": 6,
+          "tp": 2394,
+          "confusion_matrix": [
+            [
+              141691,
+              609
+            ],
+            [
+              6,
+              2394
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 23.96,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 2967,
+          "alert_episodes": 132,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 29,
+          "episode_precision": 0.7803030303030303,
+          "false_alert_episodes_per_machine_week": 0.03440677966101695,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.1501592993736267
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 23.94,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 3003,
+          "alert_episodes": 133,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 33,
+          "episode_precision": 0.7518796992481203,
+          "false_alert_episodes_per_machine_week": 0.03831375259156876,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.1501592993736267
+        }
+      },
+      {
+        "validation_fpr_limit": 0.01,
+        "threshold": 0.03663656860589981,
+        "val": {
+          "threshold": 0.03663656860589981,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 3470,
+          "accuracy": 0.9927401129943503,
+          "precision": 0.7037463976945245,
+          "recall": 1.0,
+          "f1": 0.8261163734776725,
+          "fpr": 0.0073872863938832115,
+          "pr_auc": 0.9951671758180695,
+          "tn": 138130,
+          "fp": 1028,
+          "fn": 0,
+          "tp": 2442,
+          "confusion_matrix": [
+            [
+              138130,
+              1028
+            ],
+            [
+              0,
+              2442
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.03663656860589981,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 3639,
+          "accuracy": 0.991409813407049,
+          "precision": 0.6589722451222864,
+          "recall": 0.9991666666666666,
+          "f1": 0.7941712204007286,
+          "fpr": 0.008721011946591707,
+          "pr_auc": 0.9949292261427323,
+          "tn": 141059,
+          "fp": 1241,
+          "fn": 2,
+          "tp": 2398,
+          "confusion_matrix": [
+            [
+              141059,
+              1241
+            ],
+            [
+              2,
+              2398
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 24.0,
+          "lead_time_min_h": 24.0,
+          "alert_rows": 3470,
+          "alert_episodes": 158,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 55,
+          "episode_precision": 0.6518987341772152,
+          "false_alert_episodes_per_machine_week": 0.06525423728813559,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.03663656860589981
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 23.98,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 3639,
+          "alert_episodes": 158,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 58,
+          "episode_precision": 0.6329113924050633,
+          "false_alert_episodes_per_machine_week": 0.06733932273669661,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.03663656860589981
+        }
+      },
+      {
+        "validation_fpr_limit": 0.02,
+        "threshold": 0.03663656860589981,
+        "val": {
+          "threshold": 0.03663656860589981,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 3470,
+          "accuracy": 0.9927401129943503,
+          "precision": 0.7037463976945245,
+          "recall": 1.0,
+          "f1": 0.8261163734776725,
+          "fpr": 0.0073872863938832115,
+          "pr_auc": 0.9951671758180695,
+          "tn": 138130,
+          "fp": 1028,
+          "fn": 0,
+          "tp": 2442,
+          "confusion_matrix": [
+            [
+              138130,
+              1028
+            ],
+            [
+              0,
+              2442
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.03663656860589981,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 3639,
+          "accuracy": 0.991409813407049,
+          "precision": 0.6589722451222864,
+          "recall": 0.9991666666666666,
+          "f1": 0.7941712204007286,
+          "fpr": 0.008721011946591707,
+          "pr_auc": 0.9949292261427323,
+          "tn": 141059,
+          "fp": 1241,
+          "fn": 2,
+          "tp": 2398,
+          "confusion_matrix": [
+            [
+              141059,
+              1241
+            ],
+            [
+              2,
+              2398
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 24.0,
+          "lead_time_min_h": 24.0,
+          "alert_rows": 3470,
+          "alert_episodes": 158,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 55,
+          "episode_precision": 0.6518987341772152,
+          "false_alert_episodes_per_machine_week": 0.06525423728813559,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.03663656860589981
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 23.98,
+          "lead_time_min_h": 23.0,
+          "alert_rows": 3639,
+          "alert_episodes": 158,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 58,
+          "episode_precision": 0.6329113924050633,
+          "false_alert_episodes_per_machine_week": 0.06733932273669661,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.03663656860589981
+        }
+      },
+      {
+        "validation_fpr_limit": 0.05,
+        "threshold": 0.0010191032197326422,
+        "val": {
+          "threshold": 0.0010191032197326422,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 8695,
+          "accuracy": 0.955840395480226,
+          "precision": 0.28085106382978725,
+          "recall": 1.0,
+          "f1": 0.4385382059800665,
+          "fpr": 0.04493453484528378,
+          "pr_auc": 0.9951671758180695,
+          "tn": 132905,
+          "fp": 6253,
+          "fn": 0,
+          "tp": 2442,
+          "confusion_matrix": [
+            [
+              132905,
+              6253
+            ],
+            [
+              0,
+              2442
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.0010191032197326422,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 8772,
+          "accuracy": 0.9559640635798203,
+          "precision": 0.27359781121751026,
+          "recall": 1.0,
+          "f1": 0.42964554242749736,
+          "fpr": 0.04477863668306395,
+          "pr_auc": 0.9949292261427323,
+          "tn": 135928,
+          "fp": 6372,
+          "fn": 0,
+          "tp": 2400,
+          "confusion_matrix": [
+            [
+              135928,
+              6372
+            ],
+            [
+              0,
+              2400
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 3,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 24.0,
+          "lead_time_min_h": 24.0,
+          "alert_rows": 8695,
+          "alert_episodes": 525,
+          "true_alert_episodes": 103,
+          "false_alert_episodes": 422,
+          "episode_precision": 0.1961904761904762,
+          "false_alert_episodes_per_machine_week": 0.5006779661016949,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.0010191032197326422
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 100,
+          "events_missed": 0,
+          "events_partial_excluded": 0,
+          "event_recall": 1.0,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 24.0,
+          "lead_time_min_h": 24.0,
+          "alert_rows": 8772,
+          "alert_episodes": 531,
+          "true_alert_episodes": 100,
+          "false_alert_episodes": 431,
+          "episode_precision": 0.18832391713747645,
+          "false_alert_episodes_per_machine_week": 0.5004008293020041,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.0010191032197326422
+        }
+      }
+    ],
+    "advanced__lightgbm__sensor_only": [
+      {
+        "validation_fpr_limit": 0.001,
+        "threshold": 0.9546612708001774,
+        "val": {
+          "threshold": 0.9546612708001774,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 228,
+          "accuracy": 0.9824293785310735,
+          "precision": 0.3991228070175439,
+          "recall": 0.03726453726453727,
+          "f1": 0.06816479400749063,
+          "fpr": 0.0009844924474338521,
+          "pr_auc": 0.2286507301180987,
+          "tn": 139021,
+          "fp": 137,
+          "fn": 2351,
+          "tp": 91,
+          "confusion_matrix": [
+            [
+              139021,
+              137
+            ],
+            [
+              2351,
+              91
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.9546612708001774,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 159,
+          "accuracy": 0.9831720801658604,
+          "precision": 0.389937106918239,
+          "recall": 0.025833333333333333,
+          "f1": 0.04845642829230168,
+          "fpr": 0.0006816584680252987,
+          "pr_auc": 0.20677616581606376,
+          "tn": 142203,
+          "fp": 97,
+          "fn": 2338,
+          "tp": 62,
+          "confusion_matrix": [
+            [
+              142203,
+              97
+            ],
+            [
+              2338,
+              62
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 20,
+          "events_missed": 80,
+          "events_partial_excluded": 3,
+          "event_recall": 0.2,
+          "lead_time_median_h": 15.0,
+          "lead_time_mean_h": 13.4,
+          "lead_time_min_h": 4.0,
+          "alert_rows": 228,
+          "alert_episodes": 64,
+          "true_alert_episodes": 20,
+          "false_alert_episodes": 44,
+          "episode_precision": 0.3125,
+          "false_alert_episodes_per_machine_week": 0.05220338983050847,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.9546612708001774
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 19,
+          "events_missed": 81,
+          "events_partial_excluded": 0,
+          "event_recall": 0.19,
+          "lead_time_median_h": 11.0,
+          "lead_time_mean_h": 13.894736842105264,
+          "lead_time_min_h": 1.0,
+          "alert_rows": 159,
+          "alert_episodes": 52,
+          "true_alert_episodes": 19,
+          "false_alert_episodes": 33,
+          "episode_precision": 0.36538461538461536,
+          "false_alert_episodes_per_machine_week": 0.03831375259156876,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.9546612708001774
+        }
+      },
+      {
+        "validation_fpr_limit": 0.005,
+        "threshold": 0.9293286519404945,
+        "val": {
+          "threshold": 0.9293286519404945,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 967,
+          "accuracy": 0.9798093220338983,
+          "precision": 0.2843846949327818,
+          "recall": 0.11261261261261261,
+          "f1": 0.16133763567028453,
+          "fpr": 0.00497276477097975,
+          "pr_auc": 0.2286507301180987,
+          "tn": 138466,
+          "fp": 692,
+          "fn": 2167,
+          "tp": 275,
+          "confusion_matrix": [
+            [
+              138466,
+              692
+            ],
+            [
+              2167,
+              275
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.9293286519404945,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 867,
+          "accuracy": 0.9807809260539047,
+          "precision": 0.28027681660899656,
+          "recall": 0.10125,
+          "f1": 0.1487603305785124,
+          "fpr": 0.004385101897399859,
+          "pr_auc": 0.20677616581606376,
+          "tn": 141676,
+          "fp": 624,
+          "fn": 2157,
+          "tp": 243,
+          "confusion_matrix": [
+            [
+              141676,
+              624
+            ],
+            [
+              2157,
+              243
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 45,
+          "events_missed": 55,
+          "events_partial_excluded": 3,
+          "event_recall": 0.45,
+          "lead_time_median_h": 16.0,
+          "lead_time_mean_h": 15.622222222222222,
+          "lead_time_min_h": 2.0,
+          "alert_rows": 967,
+          "alert_episodes": 167,
+          "true_alert_episodes": 46,
+          "false_alert_episodes": 121,
+          "episode_precision": 0.2754491017964072,
+          "false_alert_episodes_per_machine_week": 0.1435593220338983,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.9293286519404945
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 43,
+          "events_missed": 57,
+          "events_partial_excluded": 0,
+          "event_recall": 0.43,
+          "lead_time_median_h": 20.0,
+          "lead_time_mean_h": 16.74418604651163,
+          "lead_time_min_h": 4.0,
+          "alert_rows": 867,
+          "alert_episodes": 146,
+          "true_alert_episodes": 43,
+          "false_alert_episodes": 103,
+          "episode_precision": 0.2945205479452055,
+          "false_alert_episodes_per_machine_week": 0.11958534899792674,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.9293286519404945
+        }
+      },
+      {
+        "validation_fpr_limit": 0.01,
+        "threshold": 0.9045401000722826,
+        "val": {
+          "threshold": 0.9045401000722826,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 1863,
+          "accuracy": 0.9762641242937853,
+          "precision": 0.2533548040794418,
+          "recall": 0.19328419328419327,
+          "f1": 0.21927990708478512,
+          "fpr": 0.009995832075769989,
+          "pr_auc": 0.2286507301180987,
+          "tn": 137767,
+          "fp": 1391,
+          "fn": 1970,
+          "tp": 472,
+          "confusion_matrix": [
+            [
+              137767,
+              1391
+            ],
+            [
+              1970,
+              472
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.9045401000722826,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 1718,
+          "accuracy": 0.9772771250863856,
+          "precision": 0.24155995343422584,
+          "recall": 0.17291666666666666,
+          "f1": 0.2015541525012142,
+          "fpr": 0.00915671117357695,
+          "pr_auc": 0.20677616581606376,
+          "tn": 140997,
+          "fp": 1303,
+          "fn": 1985,
+          "tp": 415,
+          "confusion_matrix": [
+            [
+              140997,
+              1303
+            ],
+            [
+              1985,
+              415
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 58,
+          "events_missed": 42,
+          "events_partial_excluded": 3,
+          "event_recall": 0.58,
+          "lead_time_median_h": 18.5,
+          "lead_time_mean_h": 17.103448275862068,
+          "lead_time_min_h": 1.0,
+          "alert_rows": 1863,
+          "alert_episodes": 229,
+          "true_alert_episodes": 60,
+          "false_alert_episodes": 169,
+          "episode_precision": 0.26200873362445415,
+          "false_alert_episodes_per_machine_week": 0.2005084745762712,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.9045401000722826
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 57,
+          "events_missed": 43,
+          "events_partial_excluded": 0,
+          "event_recall": 0.57,
+          "lead_time_median_h": 22.0,
+          "lead_time_mean_h": 18.105263157894736,
+          "lead_time_min_h": 2.0,
+          "alert_rows": 1718,
+          "alert_episodes": 210,
+          "true_alert_episodes": 57,
+          "false_alert_episodes": 153,
+          "episode_precision": 0.2714285714285714,
+          "false_alert_episodes_per_machine_week": 0.17763648928818243,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.9045401000722826
+        }
+      },
+      {
+        "validation_fpr_limit": 0.02,
+        "threshold": 0.8526612769376835,
+        "val": {
+          "threshold": 0.8526612769376835,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 3611,
+          "accuracy": 0.9692019774011299,
+          "precision": 0.2342841318194406,
+          "recall": 0.3464373464373464,
+          "f1": 0.27953081116801587,
+          "fpr": 0.019869500855143076,
+          "pr_auc": 0.2286507301180987,
+          "tn": 136393,
+          "fp": 2765,
+          "fn": 1596,
+          "tp": 846,
+          "confusion_matrix": [
+            [
+              136393,
+              2765
+            ],
+            [
+              1596,
+              846
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.8526612769376835,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 3354,
+          "accuracy": 0.969937802349689,
+          "precision": 0.20930232558139536,
+          "recall": 0.2925,
+          "f1": 0.24400417101147026,
+          "fpr": 0.018636683063949402,
+          "pr_auc": 0.20677616581606376,
+          "tn": 139648,
+          "fp": 2652,
+          "fn": 1698,
+          "tp": 702,
+          "confusion_matrix": [
+            [
+              139648,
+              2652
+            ],
+            [
+              1698,
+              702
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 78,
+          "events_missed": 22,
+          "events_partial_excluded": 3,
+          "event_recall": 0.78,
+          "lead_time_median_h": 22.0,
+          "lead_time_mean_h": 18.794871794871796,
+          "lead_time_min_h": 2.0,
+          "alert_rows": 3611,
+          "alert_episodes": 288,
+          "true_alert_episodes": 80,
+          "false_alert_episodes": 208,
+          "episode_precision": 0.2777777777777778,
+          "false_alert_episodes_per_machine_week": 0.24677966101694915,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.8526612769376835
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 70,
+          "events_missed": 30,
+          "events_partial_excluded": 0,
+          "event_recall": 0.7,
+          "lead_time_median_h": 23.0,
+          "lead_time_mean_h": 18.571428571428573,
+          "lead_time_min_h": 1.0,
+          "alert_rows": 3354,
+          "alert_episodes": 297,
+          "true_alert_episodes": 70,
+          "false_alert_episodes": 227,
+          "episode_precision": 0.2356902356902357,
+          "false_alert_episodes_per_machine_week": 0.2635521769177609,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.8526612769376835
+        }
+      },
+      {
+        "validation_fpr_limit": 0.05,
+        "threshold": 0.6062593728311533,
+        "val": {
+          "threshold": 0.6062593728311533,
+          "n": 141600,
+          "n_positive": 2442,
+          "n_predicted_positive": 8621,
+          "accuracy": 0.9454166666666667,
+          "precision": 0.1933650388586011,
+          "recall": 0.6826371826371826,
+          "f1": 0.3013649100605622,
+          "fpr": 0.0499719743025913,
+          "pr_auc": 0.2286507301180987,
+          "tn": 132204,
+          "fp": 6954,
+          "fn": 775,
+          "tp": 1667,
+          "confusion_matrix": [
+            [
+              132204,
+              6954
+            ],
+            [
+              775,
+              1667
+            ]
+          ]
+        },
+        "test": {
+          "threshold": 0.6062593728311533,
+          "n": 144700,
+          "n_positive": 2400,
+          "n_predicted_positive": 8446,
+          "accuracy": 0.9458051140290256,
+          "precision": 0.17783566185176414,
+          "recall": 0.6258333333333334,
+          "f1": 0.27696846763783883,
+          "fpr": 0.04879831342234715,
+          "pr_auc": 0.20677616581606376,
+          "tn": 135356,
+          "fp": 6944,
+          "fn": 898,
+          "tp": 1502,
+          "confusion_matrix": [
+            [
+              135356,
+              6944
+            ],
+            [
+              898,
+              1502
+            ]
+          ]
+        },
+        "val_events": {
+          "events_eligible": 100,
+          "events_detected": 95,
+          "events_missed": 5,
+          "events_partial_excluded": 3,
+          "event_recall": 0.95,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 22.68421052631579,
+          "lead_time_min_h": 5.0,
+          "alert_rows": 8621,
+          "alert_episodes": 379,
+          "true_alert_episodes": 98,
+          "false_alert_episodes": 281,
+          "episode_precision": 0.25857519788918204,
+          "false_alert_episodes_per_machine_week": 0.33338983050847454,
+          "machine_weeks": 842.8571428571429,
+          "threshold": 0.6062593728311533
+        },
+        "test_events": {
+          "events_eligible": 100,
+          "events_detected": 94,
+          "events_missed": 6,
+          "events_partial_excluded": 0,
+          "event_recall": 0.94,
+          "lead_time_median_h": 24.0,
+          "lead_time_mean_h": 21.404255319148938,
+          "lead_time_min_h": 2.0,
+          "alert_rows": 8446,
+          "alert_episodes": 389,
+          "true_alert_episodes": 94,
+          "false_alert_episodes": 295,
+          "episode_precision": 0.2416452442159383,
+          "false_alert_episodes_per_machine_week": 0.34250172771250864,
+          "machine_weeks": 861.3095238095239,
+          "threshold": 0.6062593728311533
+        }
+      }
+    ]
+  },
+  "feature_importance": {
+    "advanced__xgboost__all": {
+      "errors_24h_total": 0.403971,
+      "errors_24h_error5": 0.134426,
+      "errors_24h_error2": 0.123094,
+      "errors_24h_error1": 0.077329,
+      "errors_24h_error4": 0.04905,
+      "errors_24h_error3": 0.039619,
+      "pressure_mean_24h": 0.024242,
+      "rotate_mean_24h": 0.018738,
+      "rotate_mean_12h": 0.011025,
+      "volt_mean_24h": 0.010615
+    },
+    "advanced__lightgbm__all": {
+      "errors_24h_error2": 0.231996,
+      "errors_24h_error1": 0.231489,
+      "errors_24h_error5": 0.200197,
+      "errors_24h_error4": 0.170269,
+      "errors_24h_total": 0.03237,
+      "rotate_mean_24h": 0.016826,
+      "volt_mean_24h": 0.016418,
+      "hours_since_maint_comp3": 0.014985,
+      "hours_since_maint_comp1": 0.013963,
+      "hours_since_maint_comp2": 0.013853
+    },
+    "advanced__xgboost__sensor_only": {
+      "pressure_mean_24h": 0.170956,
+      "vibration_mean_24h": 0.147318,
+      "rotate_mean_24h": 0.143389,
+      "volt_mean_24h": 0.131921,
+      "rotate_mean_12h": 0.073402,
+      "volt_mean_12h": 0.044602,
+      "pressure_mean_12h": 0.027917,
+      "vibration_mean_12h": 0.024305,
+      "pressure_min_24h": 0.020249,
+      "pressure_mean_3h": 0.013497
+    },
+    "advanced__lightgbm__sensor_only": {
+      "volt_mean_24h": 0.22019,
+      "rotate_max_24h": 0.203313,
+      "pressure_mean_24h": 0.161155,
+      "vibration_mean_12h": 0.154657,
+      "rotate_min_24h": 0.066005,
+      "pressure_mean_12h": 0.019154,
+      "rotate_min_12h": 0.0134,
+      "vibration_mean_24h": 0.013346,
+      "pressure_min_24h": 0.01243,
+      "rotate_mean_24h": 0.01175
+    }
+  },
+  "test_access_order": [
+    "train",
+    "val",
+    "test"
+  ]
+}
