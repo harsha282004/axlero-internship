@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
-from data_prep import load_azure_pdm_data, build_features, add_failure_label
+from data_prep import load_azure_pdm_data, build_features, create_24h_failure_labels
 from evaluate import compute_and_save_metrics
 
 
@@ -33,18 +33,26 @@ def parse_args():
 def main():
     args = parse_args()
     tables = load_azure_pdm_data(args.data_dir)
-    df = build_features(tables)
-    df = add_failure_label(df, horizon_hours=args.horizon_hours)
+    features_df = build_features(tables)
+    df = create_24h_failure_labels(
+        features_df,
+        tables["failures"],
+        horizon_hours=args.horizon_hours,
+    )
 
     val_start = pd.Timestamp(args.val_start)
     train_df = df[df["datetime"] < val_start].copy()
     val_df = df[df["datetime"] >= val_start].copy()
 
-    drop_cols = {"datetime", "machineID", "target", "model"}
-    feature_cols = [c for c in train_df.columns if c not in drop_cols and pd.api.types.is_numeric_dtype(train_df[c])]
+    target_col = "target_fail_24h"
+    drop_cols = {"datetime", "machineID", target_col, "model"}
+    feature_cols = [
+        c for c in train_df.columns
+        if c not in drop_cols and pd.api.types.is_numeric_dtype(train_df[c])
+    ]
 
-    X_train, y_train = train_df[feature_cols].fillna(0.0), train_df["target"]
-    X_val, y_val = val_df[feature_cols].fillna(0.0), val_df["target"]
+    X_train, y_train = train_df[feature_cols].fillna(0.0), train_df[target_col]
+    X_val, y_val = val_df[feature_cols].fillna(0.0), val_df[target_col]
 
     model = RandomForestClassifier(
         n_estimators=100,
@@ -67,7 +75,11 @@ def main():
     importances.to_csv(out_dir / "feature_importance.csv", index=False)
 
     print(f"Train rows: {len(train_df)} | Val rows: {len(val_df)}")
-    print(f"Val positive rate ({args.horizon_hours}h failure): {y_val.mean():.6f}" if len(y_val) else "Val positive rate: 0.0")
+    print(
+        f"Val positive rate ({args.horizon_hours}h failure): {y_val.mean():.6f}"
+        if len(y_val)
+        else "Val positive rate: 0.0"
+    )
     print(json.dumps(metrics, indent=2))
 
 
