@@ -4,9 +4,16 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score, roc_curve
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    average_precision_score,
+    confusion_matrix,
+    precision_recall_curve,
+    roc_auc_score,
+    roc_curve,
+)
 
-from compare_models import build_model_registry
+from compare_models import build_model_registry, find_best_threshold
 from data_prep import build_features, create_24h_failure_labels, load_azure_pdm_data
 
 
@@ -79,6 +86,24 @@ def plot_pr_curves(y_val, model_probs: dict, out_path: Path):
     plt.close()
 
 
+def plot_confusion_matrices(y_val, model_probs: dict, out_path: Path):
+    names = list(model_probs.keys())
+    fig, axes = plt.subplots(1, len(names), figsize=(5 * len(names), 4))
+    if len(names) == 1:
+        axes = [axes]
+    for ax, name in zip(axes, names):
+        probs = model_probs[name]
+        best_t, best_f1 = find_best_threshold(y_val, probs)
+        preds = (probs >= best_t).astype(int)
+        cm = confusion_matrix(y_val, preds, labels=[0, 1])
+        disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=[0, 1])
+        disp.plot(ax=ax, colorbar=False)
+        ax.set_title(f"{name}\nt={best_t:.2f} | F1={best_f1:.3f}")
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=150)
+    plt.close()
+
+
 def main():
     args = parse_args()
     out_dir = Path(args.output_dir)
@@ -102,7 +127,8 @@ def main():
 
     plot_roc_curves(y_val, model_probs, out_dir / "roc_curve.png")
     plot_pr_curves(y_val, model_probs, out_dir / "pr_curve.png")
-    print(f"Saved ROC and PR curves to {out_dir}")
+    plot_confusion_matrices(y_val, model_probs, out_dir / "confusion_matrices.png")
+    print(f"Saved ROC, PR, and confusion matrix plots to {out_dir}")
 
 
 if __name__ == "__main__":
