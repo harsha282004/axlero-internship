@@ -115,3 +115,12 @@ def build_features(
 
     labeled = create_24h_failure_labels(merged, tables["failures"], horizon_hours=24)
     return labeled.sort_values(["datetime", "machineID"]).reset_index(drop=True)
+
+
+def summarize_split(train_df, val_df, target_col: str = "target_fail_24h") -> dict:
+    return {
+        "train_rows": int(len(train_df)),
+        "val_rows": int(len(val_df)),
+        "train_positive_rate": float(train_df[target_col].mean()) if len(train_df) > 0 else 0.0,
+        "val_positive_rate": float(val_df[target_col].mean()) if len(val_df) > 0 else 0.0,
+    }
