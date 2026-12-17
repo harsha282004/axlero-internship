@@ -9,7 +9,7 @@ SRC_DIR = Path(__file__).resolve().parent.parent / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from compare_models import find_best_threshold
+from compare_models import build_model_registry, evaluate_model, find_best_threshold
 from data_prep import summarize_split
 
 
@@ -32,6 +32,20 @@ class TestDay2Comparison(unittest.TestCase):
         self.assertGreaterEqual(best_t, 0.25)
         self.assertLessEqual(best_t, 0.70)
         self.assertAlmostEqual(best_f1, 1.0)
+
+    def test_build_model_registry_and_evaluate_model(self):
+        registry = build_model_registry()
+        self.assertEqual(
+            set(registry.keys()),
+            {"logistic_regression", "random_forest", "hist_gradient_boosting"},
+        )
+
+        y_val = np.array([0, 0, 1, 1])
+        probs = np.array([0.10, 0.20, 0.80, 0.90])
+        metrics = evaluate_model(y_val, probs)
+        self.assertIn("roc_auc", metrics)
+        self.assertIn("pr_auc", metrics)
+        self.assertAlmostEqual(metrics["f1_at_best_threshold"], 1.0)
 
 
 if __name__ == "__main__":
