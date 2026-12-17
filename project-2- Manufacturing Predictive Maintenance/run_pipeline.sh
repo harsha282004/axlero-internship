@@ -10,11 +10,13 @@ if [[ "${1:-}" == "--smoke" ]]; then
   trap 'rm -rf "$TMP_DIR"' EXIT
   python src/generate_sample_data.py --out-dir "$TMP_DIR"
   python src/train_baseline.py --data-dir "$TMP_DIR" --val-start "2015-01-03 00:00:00"
+  python src/compare_models.py --data-dir "$TMP_DIR" --val-start "2015-01-03 00:00:00" --output-dir "$TMP_DIR/day2"
 else
   DATA_DIR="${1:-data}"
   if [[ -f "$DATA_DIR/PdM_telemetry.csv" ]]; then
     python src/train_baseline.py --data-dir "$DATA_DIR"
+    python src/compare_models.py --data-dir "$DATA_DIR"
   else
-    echo "Skipping baseline run: PdM_telemetry.csv not found in '$DATA_DIR' (pass --smoke or a valid data directory)."
+    echo "Skipping baseline/comparison run: PdM_telemetry.csv not found in '$DATA_DIR' (pass --smoke or a valid data directory)."
   fi
 fi
