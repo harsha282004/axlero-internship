@@ -11,6 +11,7 @@ if str(SRC_DIR) not in sys.path:
 
 from compare_models import build_model_registry, evaluate_model, find_best_threshold
 from data_prep import summarize_split
+from error_analysis import summarize_errors
 
 
 class TestDay2Comparison(unittest.TestCase):
@@ -46,6 +47,21 @@ class TestDay2Comparison(unittest.TestCase):
         self.assertIn("roc_auc", metrics)
         self.assertIn("pr_auc", metrics)
         self.assertAlmostEqual(metrics["f1_at_best_threshold"], 1.0)
+
+    def test_summarize_errors_per_machine(self):
+        val_df = pd.DataFrame({
+            "machineID": [1, 1, 2, 2],
+            "target_fail_24h": [0, 1, 0, 1],
+        })
+        probs = np.array([0.70, 0.20, 0.10, 0.85])
+        out = summarize_errors(val_df, "random_forest", probs, threshold=0.50)
+
+        m1 = out[out["machineID"] == 1].iloc[0]
+        m2 = out[out["machineID"] == 2].iloc[0]
+        self.assertEqual(int(m1["fp"]), 1)
+        self.assertEqual(int(m1["fn"]), 1)
+        self.assertEqual(int(m2["tp"]), 1)
+        self.assertEqual(int(m2["tn"]), 1)
 
 
 if __name__ == "__main__":
