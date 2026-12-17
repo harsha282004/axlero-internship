@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,7 @@ if str(SRC_DIR) not in sys.path:
 from compare_models import build_model_registry, evaluate_model, find_best_threshold
 from data_prep import summarize_split
 from error_analysis import summarize_errors
+from plot_results import plot_confusion_matrices, plot_pr_curves, plot_roc_curves
 
 
 class TestDay2Comparison(unittest.TestCase):
@@ -62,6 +64,24 @@ class TestDay2Comparison(unittest.TestCase):
         self.assertEqual(int(m1["fn"]), 1)
         self.assertEqual(int(m2["tp"]), 1)
         self.assertEqual(int(m2["tn"]), 1)
+
+    def test_plot_functions_create_png_files(self):
+        y_val = np.array([0, 0, 1, 1])
+        probs = {"random_forest": np.array([0.15, 0.25, 0.75, 0.90])}
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_dir = Path(tmpdir)
+            roc_path = out_dir / "roc.png"
+            pr_path = out_dir / "pr.png"
+            cm_path = out_dir / "cm.png"
+
+            plot_roc_curves(y_val, probs, roc_path)
+            plot_pr_curves(y_val, probs, pr_path)
+            plot_confusion_matrices(y_val, probs, cm_path)
+
+            self.assertTrue(roc_path.exists())
+            self.assertTrue(pr_path.exists())
+            self.assertTrue(cm_path.exists())
 
 
 if __name__ == "__main__":
