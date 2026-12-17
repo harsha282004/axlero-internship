@@ -19,3 +19,13 @@ Place the five Azure PdM CSV files (`PdM_telemetry.csv`, `PdM_errors.csv`, `PdM_
 - **Recommended Model:** `hist_gradient_boosting` — achieves the highest F1 at its tuned threshold (**0.800** at threshold `0.9`, vs. **0.750** at threshold `0.2` for `random_forest`) and higher default F1 (**0.414** vs. **0.286** at threshold `0.5`).
 - **Ranking Metrics:** `random_forest` edges out slightly on ROC-AUC (**0.990** vs. **0.984**) and PR-AUC (**0.852** vs. **0.842**), while `hist_gradient_boosting` is stronger for thresholded 24-hour failure alerting.
 - **Artifacts:** Metrics recorded in `outputs/day2/model_comparison.json`; plots (`roc_curve.png`, `pr_curve.png`, `confusion_matrices.png`) and per-machine error tables (`error_analysis_by_machine.csv`, `error_analysis_summary.json`) checked under `outputs/`.
+
+## Real-Data Evaluation & Model Selection
+
+| Model | ROC-AUC | PR-AUC | F1 @ 0.5 | Best Threshold | F1 @ Best Threshold |
+|---|---:|---:|---:|---:|---:|
+| `hist_gradient_boosting` | `0.9839` | `0.8423` | `0.4138` | `0.9` | **`0.8000`** |
+| `random_forest` | `0.9898` | `0.8524` | `0.2857` | `0.2` | `0.7500` |
+
+- **Recommended Model:** `hist_gradient_boosting` — achieves the highest tuned F1 (**0.8000** at threshold `0.9` vs. **0.7500** at threshold `0.2` for `random_forest`) and higher default F1 at `0.5` (**0.4138** vs. **0.2857**), while `random_forest` edges out slightly on ROC-AUC (**0.9898** vs. **0.9839**) and PR-AUC (**0.8524** vs. **0.8423**).
+- **Artifacts & Error Analysis:** Metrics are stored in `outputs/day2/model_comparison.json`, alongside evaluation plots (`roc_curve.png`, `pr_curve.png`, `confusion_matrices.png`) and per-machine error tables (`error_analysis_by_machine.csv`, `error_analysis_summary.json`) under `outputs/`.
