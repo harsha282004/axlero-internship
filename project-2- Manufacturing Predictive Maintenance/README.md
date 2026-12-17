@@ -14,3 +14,8 @@ Place the five Azure PdM CSV files (`PdM_telemetry.csv`, `PdM_errors.csv`, `PdM_
 ## Results & Data Notes
 - **Pipeline Verification:** Verified end-to-end via `./run_pipeline.sh --smoke` (synthetic sample data, `val-start = 2015-01-03 00:00:00`) alongside the `unittest` suite.
 - **Full Dataset Run:** Pass the directory containing `PdM_telemetry.csv` (and related `PdM_*.csv` files) to `./run_pipeline.sh <data-dir>` to generate full-dataset metrics, plots, and per-machine error breakdowns.
+
+## Empirical Evaluation (`outputs/day2/model_comparison.json`)
+- **Recommended Model:** `hist_gradient_boosting` — achieves the highest F1 at its tuned threshold (**0.800** at threshold `0.9`, vs. **0.750** at threshold `0.2` for `random_forest`) and higher default F1 (**0.414** vs. **0.286** at threshold `0.5`).
+- **Ranking Metrics:** `random_forest` edges out slightly on ROC-AUC (**0.990** vs. **0.984**) and PR-AUC (**0.852** vs. **0.842**), while `hist_gradient_boosting` is stronger for thresholded 24-hour failure alerting.
+- **Artifacts:** Metrics recorded in `outputs/day2/model_comparison.json`; plots (`roc_curve.png`, `pr_curve.png`, `confusion_matrices.png`) and per-machine error tables (`error_analysis_by_machine.csv`, `error_analysis_summary.json`) checked under `outputs/`.
