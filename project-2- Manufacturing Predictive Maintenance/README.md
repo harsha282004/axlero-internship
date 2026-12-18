@@ -29,3 +29,7 @@ Place the five Azure PdM CSV files (`PdM_telemetry.csv`, `PdM_errors.csv`, `PdM_
 
 - **Recommended Model:** `hist_gradient_boosting` — achieves the highest tuned F1 (**0.8000** at threshold `0.9` vs. **0.7500** at threshold `0.2` for `random_forest`) and higher default F1 at `0.5` (**0.4138** vs. **0.2857**), while `random_forest` edges out slightly on ROC-AUC (**0.9898** vs. **0.9839**) and PR-AUC (**0.8524** vs. **0.8423**).
 - **Artifacts & Error Analysis:** Metrics are stored in `outputs/day2/model_comparison.json`, alongside evaluation plots (`roc_curve.png`, `pr_curve.png`, `confusion_matrices.png`) and per-machine error tables (`error_analysis_by_machine.csv`, `error_analysis_summary.json`) under `outputs/`.
+
+## Error Analysis & Review Notes
+- Check `outputs/day2/error_analysis_by_machine.csv` and `error_analysis_summary.json` before final sign-off; note if empty/unpopulated so reviewers know per-machine FN/FP counts were not yet exported.
+- Confirm the `p2-sri-chidvilas` -> `main` PR passes checks and receives team-lead approval.
