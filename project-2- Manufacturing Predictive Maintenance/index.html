@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PdM Sentinel — Project 2 Predictive Maintenance</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --alert: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; }
+    .brand span { color: #818cf8; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav button {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    nav button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 20px 48px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.7rem; font-weight: 700; margin-top: 4px; }
+    .row { margin-bottom: 14px; }
+    label { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    select, button.btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.btn-primary { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge-alert { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .meter {
+      height: 12px;
+      background: var(--panel-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .meter > div { height: 100%; transition: width 0.2s ease; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--warn);
+      background: rgba(245, 158, 11, 0.08);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PdM Sentinel <span>• Project 2</span></div>
+    <nav id="nav">
+      <button class="active" data-tab="calc">Live Calculator</button>
+      <button data-tab="batch">Batch CSV Scorer</button>
+      <button data-tab="models">Model Comparison</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid-4" style="margin-bottom: 18px;">
+      <div class="card">
+        <div class="kpi-label">Recommended Model</div>
+        <div class="kpi-value">HistGradientBoosting</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">HGB ROC-AUC / F1</div>
+        <div class="kpi-value">0.9839 / 0.80</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">RF Baseline ROC-AUC / F1</div>
+        <div class="kpi-value">0.9898 / 0.75</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Active Threshold</div>
+        <div class="kpi-value" id="kpi-threshold">0.90</div>
+      </div>
+    </div>
+
+    <!-- Tab 1: Live Calculator -->
+    <section id="tab-calc" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-top: 0;">24-Hour Failure Risk Calculator</h2>
+          <div class="presets">
+            <button class="btn" onclick="applyPreset('healthy')">Healthy</button>
+            <button class="btn" onclick="applyPreset('drift')">Early Drift</button>
+            <button class="btn" onclick="applyPreset('critical')">Critical Bearing</button>
+          </div>
+
+          <div class="row">
+            <label><span>Voltage (V)</span><strong id="v-val">172</strong></label>
+            <input id="volt" type="range" min="130" max="230" value="172" />
+          </div>
+          <div class="row">
+            <label><span>Rotation (RPM)</span><strong id="r-val">445</strong></label>
+            <input id="rotate" type="range" min="250" max="600" value="445" />
+          </div>
+          <div class="row">
+            <label><span>Pressure (psi)</span><strong id="p-val">102</strong></label>
+            <input id="pressure" type="range" min="65" max="150" value="102" />
+          </div>
+          <div class="row">
+            <label><span>Vibration (mm/s)</span><strong id="vb-val">41</strong></label>
+            <input id="vibration" type="range" min="20" max="75" value="41" />
+          </div>
+          <div class="row">
+            <label><span>Rolling 24h Error Count</span><strong id="e-val">1</strong></label>
+            <input id="errors" type="range" min="0" max="6" value="1" />
+          </div>
+          <div class="row">
+            <label><span>Days Since Last Maintenance</span><strong id="m-val">18</strong></label>
+            <input id="maint" type="range" min="0" max="60" value="18" />
+          </div>
+          <div class="row">
+            <label><span>Alert Threshold</span><strong id="t-val">0.90</strong></label>
+            <input id="threshold" type="range" min="0.05" max="0.95" step="0.05" value="0.90" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top: 0;">Prediction Output</h2>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="muted">Estimated 24h Failure Probability</div>
+              <div id="prob-text" style="font-size:2.4rem; font-weight:800;">0.00%</div>
+            </div>
+            <span id="status-badge" class="badge badge-ok">NORMAL (0)</span>
+          </div>
+          <div class="meter"><div id="prob-bar" style="width:0%; background:var(--ok);"></div></div>
+          <p id="action-text" class="muted"></p>
+
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button class="btn btn-primary" onclick="logPrediction()">Save to Session Log</button>
+            <button class="btn" onclick="exportLogCsv()">Download Log CSV</button>
+          </div>
+
+          <h3 style="margin-top:20px;">Session Log</h3>
+          <div style="overflow:auto; max-height:240px;">
+            <table>
+              <thead>
+                <tr><th>Time</th><th>Prob</th><th>Status</th></tr>
+              </thead>
+              <tbody id="log-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Reference Note:</strong> This standalone browser calculator uses a logistic heuristic proxy mirroring Azure PdM telemetry stress patterns so it runs offline without JSX or Python. For official evaluation numbers, use your saved <code>outputs/day2/</code> artifacts and <code>HistGradientBoosting</code> model.
+      </div>
+    </section>
+
+    <!-- Tab 2: Batch CSV Scorer -->
+    <section id="tab-batch" class="tab-panel">
+      <div class="card">
+        <h2 style="margin-top: 0;">Batch CSV Fleet Scorer</h2>
+        <p class="muted">Upload a CSV containing <code>volt</code>, <code>rotate</code>, <code>pressure</code>, <code>vibration</code>, <code>error_count_24h</code>, and <code>days_since_maint</code>—or load the built-in sample fleet.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <input type="file" id="csv-file" accept=".csv" />
+          <button class="btn btn-primary" onclick="loadSampleFleet()">Load Sample Fleet</button>
+          <button class="btn" onclick="downloadScoredCsv()">Export Scored CSV</button>
+        </div>
+        <div style="overflow:auto;">
+          <table>
+            <thead>
+              <tr><th>machineID</th><th>volt</th><th>rotate</th><th>pressure</th><th>vibration</th><th>prob</th><th>alert</th></tr>
+            </thead>
+            <tbody id="batch-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Model Comparison -->
+    <section id="tab-models" class="tab-panel">
+      <div class="card">
+        <h2 style="margin-top: 0;">Day 2 Model Benchmarks (Azure PdM)</h2>
+        <table>
+          <thead>
+            <tr><th>Model</th><th>Role</th><th>ROC-AUC</th><th>Tuned Threshold</th><th>F1 Score</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HistGradientBoosting</strong></td>
+              <td>Recommended</td>
+              <td>0.9839</td>
+              <td>0.90</td>
+              <td>0.80</td>
+              <td>Higher precision / lower alert fatigue on imbalanced logs</td>
+            </tr>
+            <tr>
+              <td><strong>Random Forest</strong></td>
+              <td>Baseline</td>
+              <td>0.9898</td>
+              <td>0.20</td>
+              <td>0.75</td>
+              <td>Strong ranking, but low threshold increases false alarms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = { logs: [], batchRows: [] };
+
+    // Navigation tabs
+    document.querySelectorAll("#nav button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#nav button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const inputs = ["volt", "rotate", "pressure", "vibration", "errors", "maint", "threshold"];
+    inputs.forEach((id) => document.getElementById(id).addEventListener("input", renderCalc));
+
+    function applyPreset(mode) {
+      const presets = {
+        healthy:  { volt: 170, rotate: 450, pressure: 100, vibration: 39, errors: 0, maint: 6 },
+        drift:    { volt: 184, rotate: 410, pressure: 116, vibration: 48, errors: 2, maint: 26 },
+        critical: { volt: 206, rotate: 335, pressure: 136, vibration: 63, errors: 5, maint: 49 }
+      };
+      const p = presets[mode];
+      Object.entries(p).forEach(([k, v]) => { document.getElementById(k).value = v; });
+      renderCalc();
+    }
+
+    function scoreRow(row) {
+      const z =
+        -4.4 +
+        0.028 * (Number(row.volt) - 172) +
+        -0.014 * (Number(row.rotate) - 445) +
+        0.035 * (Number(row.pressure) - 102) +
+        0.085 * (Number(row.vibration) - 41) +
+        0.62 * Number(row.errors) +
+        0.032 * Number(row.maint);
+      return 1 / (1 + Math.exp(-z));
+    }
+
+    function currentRow() {
+      return {
+        volt: Number(document.getElementById("volt").value),
+        rotate: Number(document.getElementById("rotate").value),
+        pressure: Number(document.getElementById("pressure").value),
+        vibration: Number(document.getElementById("vibration").value),
+        errors: Number(document.getElementById("errors").value),
+        maint: Number(document.getElementById("maint").value)
+      };
+    }
+
+    function renderCalc() {
+      const row = currentRow();
+      const threshold = Number(document.getElementById("threshold").value);
+      const prob = scoreRow(row);
+      const isAlert = prob >= threshold;
+
+      document.getElementById("v-val").textContent = row.volt;
+      document.getElementById("r-val").textContent = row.rotate;
+      document.getElementById("p-val").textContent = row.pressure;
+      document.getElementById("vb-val").textContent = row.vibration;
+      document.getElementById("e-val").textContent = row.errors;
+      document.getElementById("m-val").textContent = row.maint;
+      document.getElementById("t-val").textContent = threshold.toFixed(2);
+      document.getElementById("kpi-threshold").textContent = threshold.toFixed(2);
+
+      document.getElementById("prob-text").textContent = (prob * 100).toFixed(1) + "%";
+      const bar = document.getElementById("prob-bar");
+      bar.style.width = (prob * 100).toFixed(1) + "%";
+      bar.style.background = isAlert ? "var(--alert)" : prob > 0.5 ? "var(--warn)" : "var(--ok)";
+
+      const badge = document.getElementById("status-badge");
+      badge.textContent = isAlert ? "FAILURE ALERT (1)" : "NORMAL (0)";
+      badge.className = "badge " + (isAlert ? "badge-alert" : "badge-ok");
+
+      document.getElementById("action-text").textContent = isAlert
+        ? "Schedule preventative inspection within 24h and verify bearing/voltage logs."
+        : "No immediate alert at current cutoff; continue standard telemetry monitoring.";
+    }
+
+    function logPrediction() {
+      const threshold = Number(document.getElementById("threshold").value);
+      const prob = scoreRow(currentRow());
+      const status = prob >= threshold ? "ALERT (1)" : "NORMAL (0)";
+      state.logs.unshift({ time: new Date().toLocaleTimeString(), prob: prob.toFixed(3), status });
+      document.getElementById("log-body").innerHTML = state.logs
+        .map((l) => `<tr><td>${l.time}</td><td>${l.prob}</td><td>${l.status}</td></tr>`)
+        .join("");
+    }
+
+    function exportLogCsv() {
+      if (!state.logs.length) return;
+      const csv = "time,probability,status\n" + state.logs.map((l) => `${l.time},${l.prob},${l.status}`).join("\n");
+      downloadText("pdm_session_log.csv", csv);
+    }
+
+    function loadSampleFleet() {
+      const sample = [
+        { machineID: 1, volt: 171, rotate: 452, pressure: 99,  vibration: 40, errors: 0, maint: 9 },
+        { machineID: 2, volt: 198, rotate: 350, pressure: 132, vibration: 60, errors: 4, maint: 44 },
+        { machineID: 3, volt: 182, rotate: 418, pressure: 112, vibration: 47, errors: 2, maint: 22 },
+        { machineID: 4, volt: 168, rotate: 465, pressure: 96,  vibration: 37, errors: 0, maint: 4 }
+      ];
+      renderBatch(sample);
+    }
+
+    document.getElementById("csv-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = reader.result.trim().split(/\r?\n/);
+        const headers = lines[0].split(",").map((h) => h.trim());
+        const rows = lines.slice(1).filter(Boolean).map((line, i) => {
+          const vals = line.split(",");
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = vals[idx]; });
+          return {
+            machineID: obj.machineID || i + 1,
+            volt: Number(obj.volt ?? 172),
+            rotate: Number(obj.rotate ?? 445),
+            pressure: Number(obj.pressure ?? 102),
+            vibration: Number(obj.vibration ?? 41),
+            errors: Number(obj.error_count_24h ?? obj.errors ?? 0),
+            maint: Number(obj.days_since_maint ?? obj.maint ?? 15)
+          };
+        });
+        renderBatch(rows);
+      };
+      reader.readAsText(file);
+    });
+
+    function renderBatch(rows) {
+      const threshold = Number(document.getElementById("threshold").value);
+      state.batchRows = rows.map((r) => {
+        const prob = scoreRow(r);
+        return { ...r, prob: prob.toFixed(3), alert: prob >= threshold ? 1 : 0 };
+      });
+      document.getElementById("batch-body").innerHTML = state.batchRows
+        .map((r) => `<tr><td>${r.machineID}</td><td>${r.volt}</td><td>${r.rotate}</td><td>${r.pressure}</td><td>${r.vibration}</td><td>${r.prob}</td><td>${r.alert}</td></tr>`)
+        .join("");
+    }
+
+    function downloadScoredCsv() {
+      if (!state.batchRows.length) return;
+      const cols = ["machineID", "volt", "rotate", "pressure", "vibration", "errors", "maint", "prob", "alert"];
+      const csv = cols.join(",") + "\n" + state.batchRows.map((r) => cols.map((c) => r[c]).join(",")).join("\n");
+      downloadText("pdm_scored_fleet.csv", csv);
+    }
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderCalc();
+    loadSampleFleet();
+  </script>
+</body>
+</html>
